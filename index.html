@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff5d6">
+  <title>Pikmin’s Directions Adventure</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main>
+    <section id="home" aria-label="Home">
+      <div class="hero">
+        <img id="home-image" src="homepage.jpg" width="1536" height="1024" alt="Pikmin’s Directions Adventure. Two Maps. One Adventure! Speak English, finish both maps, and discover your total time.">
+        <button id="start" aria-label="Start Adventure" disabled></button>
+        <div id="home-error" role="status" hidden>
+          <p>The home picture could not load. Check your connection.</p>
+          <button id="home-retry">Retry loading</button>
+        </div>
+      </div>
+    </section>
+    <section id="adventure" hidden>
+      <header>
+        <span id="progress"></span>
+        <div class="actions"><button id="restart" hidden>Restart Adventure</button><button id="home-button">Home</button></div>
+      </header>
+      <h1 id="title" tabindex="-1"></h1>
+      <div class="game-layout">
+        <div id="stage" hidden>
+          <img id="map" alt="">
+          <div id="player">
+            <img id="sprite" alt="Your Pikmin">
+            <span id="facing" role="img">➤</span>
+          </div>
+        </div>
+        <div class="controls">
+          <p id="prompt"></p>
+          <button id="speak" class="primary" hidden>🎙 Tap to Speak</button>
+          <button id="retry" class="primary" hidden>Retry loading</button>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <p id="heard"></p>
+          <button id="undo" hidden>Undo Last Move</button>
+          <ul id="vocabulary" aria-label="Vocabulary" hidden>
+            <li>↑ Go straight</li><li>→ Turn right</li><li>← Turn left</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="results" hidden>
+      <div class="confetti" aria-hidden="true">✦ ✧ ✦ ✧ ✦ ✧ ✦</div>
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h1 tabindex="-1">ADVENTURE COMPLETE!</h1>
+      <p>Great job! You did it!</p>
+      <p>Map 1 Completed ✓ &nbsp; Map 2 Completed ✓</p>
+      <div class="total">
+        <strong>YOUR TOTAL TIME</strong>
+        <output id="time"></output>
+        <p>Show your teacher!</p>
+      </div>
+      <div class="celebration-characters">
+        <img src="assets/pikmin1.webp" loading="lazy" alt="Rock Pikmin">
+        <img src="assets/pikmin2.webp" loading="lazy" alt="Yellow Pikmin">
+      </div>
+      <div class="actions"><button id="again" class="primary">Play Again</button><button id="return">Return to Home</button></div>
+    </section>
+  </main>
+</body>
+</html>

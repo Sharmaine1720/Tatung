@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+  font: 600 16px/1.35 system-ui, sans-serif;
+  color: #263424;
+  background: #fff5d6;
+  --pine: #174a3c;
+  --gold: #ffce4b;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button {
+  font: inherit;
+  color: var(--pine);
+  background: #fffdf6;
+  border: 2px solid #bfd0b7;
+  border-radius: 1rem;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled { opacity: .57; cursor: default; }
+button:focus-visible { outline: 4px solid #275cd3; outline-offset: 3px; }
+button.primary { background: var(--gold); border-color: #d49020; color: #382500; }
+#home {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  background: #dbefc9;
+}
+.hero {
+  position: relative;
+  width: min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.5));
+}
+.hero img { display: block; width: 100%; height: auto; }
+#start {
+  position: absolute;
+  left: 26.5%; top: 69.2%; width: 47%; height: 14.1%;
+  padding: 0; min-height: 0; border: 0; border-radius: 999px; background: transparent;
+}
+#start:hover { box-shadow: 0 0 0 3px #fff4ab, 0 0 14px 5px #ffcd40; }
+#start:active { background: #9f570025; }
+#home-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #fff5d6;
+  padding: 1rem;
+  text-align: center;
+}
+#adventure { max-width: 1400px; margin: auto; padding: .65rem clamp(.65rem, 2vw, 1.5rem); }
+header, .actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+header { justify-content: space-between; }
+#progress { color: var(--pine); }
+h1 { margin: .35rem 0 .55rem; line-height: 1.12; font-size: clamp(1.65rem, 4vw, 2.7rem); color: var(--pine); }
+.game-layout { display: grid; gap: .8rem; align-items: start; }
+.game-layout:has(#stage:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(12rem, 20%); }
+#stage {
+  position: relative;
+  width: min(100%, calc(max(240px, 100dvh - 8.6rem) * var(--ratio)));
+  justify-self: center;
+  overflow: hidden;
+  border-radius: .75rem;
+  box-shadow: 0 3px 0 #b3bf8f;
+}
+#map { display: block; width: 100%; height: auto; }
+#player { position: absolute; width: clamp(20px, 5.3%, 62px); pointer-events: none; }
+#sprite { position: absolute; bottom: 0; left: 0; width: 100%; transform: translateX(-50%); filter: drop-shadow(0 2px 1px #3f3413); }
+.walking #sprite { animation: walk .25s alternate infinite ease-in-out; }
+@keyframes walk { to { transform: translate(-50%, -12%) rotate(5deg); } }
+#facing {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid white;
+  background: #134738; color: white; font-size: 12px;
+  transform: translate(-50%, -35%) rotate(var(--heading));
+}
+.controls { background: #fffbed; border: 2px solid #dccd9f; border-radius: 1rem; padding: .7rem; min-width: 0; }
+.controls p { margin: .35rem 0; overflow-wrap: anywhere; }
+#speak, #retry, #undo { width: 100%; margin: .25rem 0; }
+#speak { min-height: 52px; font-size: 1.12rem; }
+#speak[data-listening="true"] { background: #bdeebc; opacity: 1; }
+#vocabulary { list-style: none; margin: .6rem 0 0; padding: .45rem 0 0; border-top: 1px solid #dccd9f; }
+#results { position: relative; overflow: hidden; text-align: center; padding: 1rem; }
+#results .actions { justify-content: center; }
+.trophy { font-size: 3rem; }
+.total { margin: .5rem auto; background: #ffdf72; border: 3px solid #e0a23f; border-radius: 1rem; padding: .6rem; max-width: 22rem; }
+#time { display: block; font-size: clamp(2.8rem, 10vw, 4.8rem); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.celebration-characters img { width: 3rem; height: 5rem; object-fit: contain; margin: .35rem 1rem; }
+.confetti { position: absolute; inset: 0; color: #ed8e18; font-size: 4rem; letter-spacing: .6rem; pointer-events: none; opacity: 0; }
+#results:not([hidden]) .confetti { animation: confetti 1.2s ease-out; }
+@keyframes confetti { from { transform: translateY(-15%); opacity: .9; } to { transform: translateY(65%); opacity: 0; } }
+@media (max-width: 700px) and (orientation: portrait), (max-width: 540px) {
+  .game-layout:has(#stage:not([hidden])) { grid-template-columns: 1fr; }
+  #stage { width: 100%; }
+  #vocabulary li { display: inline-block; margin-right: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; }
+}
